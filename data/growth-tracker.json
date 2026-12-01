@@ -422,6 +422,149 @@
         "Do not mark Set 5 or Set 6 measured without GSC/AdSense comparison windows"
       ],
       "results": "Production healthy on 366c7e8 (content c6ed0d3; rollback b389e14). Set 6 URLs verified live. Organic/revenue change not claimed."
+    },
+    {
+      "id": "set-7",
+      "title": "December 1 GrokBot audit — weather freshness, off-season, Tippecanoe, fees/addresses, SEO",
+      "status": "implemented",
+      "baselineSha": "e72c2d1",
+      "productionSha": null,
+      "updated": "2026-12-01",
+      "notes": "Verified then implemented. Rollback baseline e72c2d1. 400-mile / all Lake Michigan preserved. No thin inland bulk pages. Protected Set 5/6 URLs untouched.",
+      "priorities": [
+        {
+          "id": "p1-stale-weather",
+          "status": "implemented",
+          "evidence": [
+            "NDBC fetch nulls waterTempF/waveHeightFt when buoy observedAt older than 3h; keeps observedAt for last-report notes",
+            "isObservationStale is station-specific (any stale timestamp); overall rating ignores lake.observedAt once measurements withheld",
+            "News lake headlines only when fresh non-null measurements; ticker/homepage already omit nulls",
+            "set7-weather-freshness.test.ts covers policy"
+          ],
+          "affectedUrls": ["/", "/weather", "/news", "/embed/conditions"]
+        },
+        {
+          "id": "p2-harbor-off-season",
+          "status": "implemented",
+          "evidence": [
+            "Shared CHICAGO_HARBOR_SEASON config May 1–Oct 31 verified 2026-12-01 from Chicago Harbors rate sheet",
+            "HarborSeasonNotice on /destinations/chicago and Chicago weather view; distinguishes launches/lake access from harbor program season"
+          ],
+          "affectedUrls": ["/destinations/chicago", "/weather", "/chicago-harbors-seasonal-slips-guide"]
+        },
+        {
+          "id": "p3-newsletter",
+          "status": "implemented",
+          "evidence": [
+            "SideRail newsletter module links to /subscribe (working Brief signup) — removed Brief waitlist copy",
+            "Subscribe page wording cleaned; SendFable/privacy/unsubscribe preserved; no duplicate forms"
+          ],
+          "affectedUrls": ["/weather", "/news", "/subscribe"]
+        },
+        {
+          "id": "p4-tippecanoe",
+          "status": "implemented",
+          "evidence": [
+            "Lilly Center 786 acres / 122 ft max / 37 ft avg; DNR 2018 map 123 ft; Grassy Creek access directions",
+            "No invented clearance height; DNR culvert/best-judgement language; related links to Wawasee, Maxinkuckee, indiana-inland, /lakes",
+            "Lake facts + FAQs + LakeBodyOfWater schema with DNR survey coords; H1 Tippecanoe Lake"
+          ],
+          "affectedUrls": ["/lakes/tippecanoe-lake-indiana"]
+        },
+        {
+          "id": "p5-addresses",
+          "status": "implemented",
+          "evidence": [
+            "CPD street addresses on Montrose, Burnham, 31st, Diversey, Calumet North from official CPD listings",
+            "Directions links via Google Maps address destination; Place schema address only when verified",
+            "No fabricated ramp coordinates"
+          ],
+          "affectedUrls": [
+            "/boat-launches/lincoln-boat-launch-montrose-harbor",
+            "/boat-launches/burnham-boat-launch-burnham-harbor",
+            "/boat-launches/burnham-boat-launch-31st-street-harbor",
+            "/boat-launches/lincoln-boat-launch-diversey-harbor",
+            "/boat-launches/calumet-boat-launch-north"
+          ]
+        },
+        {
+          "id": "p6-fees",
+          "status": "implemented",
+          "evidence": [
+            "Published 2026 CPD launch rates $31 daily / $325 season from chicagoharbors.info rate sheet (verified 2026-12-01)",
+            "Distinguishes launch vs parking/mooring/PWC; warns not to reuse for later seasons"
+          ]
+        },
+        {
+          "id": "p7-seo-titles",
+          "status": "implemented",
+          "evidence": [
+            "Removed | BoatingChicago suffix from tools pages so layout template yields single | Boating Chicago",
+            "resolveMetadataTitle matches compact BoatingChicago; embed docs title shortened"
+          ],
+          "affectedUrls": ["/tools", "/tools/fuel", "/weather/embed"]
+        },
+        {
+          "id": "p8-rental-differentiation",
+          "status": "implemented",
+          "evidence": [
+            "Yacht relatedSlugs add party-boat, architecture, fishing; party-boat adds yacht reverse link",
+            "Existing luxury↔yacht links preserved; no mechanical duplicate links"
+          ],
+          "affectedUrls": ["/yacht-rentals-chicago", "/party-boat-rentals-chicago"]
+        },
+        {
+          "id": "p9-chicago-guide-gaps",
+          "status": "implemented",
+          "evidence": [
+            "No new thin harbor pages — Chicago destination overview points to existing Diversey/Montrose guides, seasonal slips guide (59th/Jackson), transient guide (Harbor Lock), weather hub (water temp)",
+            "Standalone pages deferred where coverage already exists"
+          ],
+          "affectedUrls": ["/destinations/chicago"]
+        },
+        {
+          "id": "p10-inland",
+          "status": "implemented",
+          "evidence": [
+            "Enriched indiana-inland / illinois-inland / wisconsin-inland hub intros with research-queue notes (Kankakee, Rock, Kegonsa, Waubesa, Okauchee, Big Cedar, Shafer, Freeman, Bass, Cedar)",
+            "No bulk thin standalone pages created"
+          ]
+        },
+        {
+          "id": "p11-natural-writing",
+          "status": "implemented",
+          "evidence": [
+            "Subscribe page backend/SendFable explanation rewritten to natural signup copy; SideRail waitlist removed"
+          ],
+          "affectedUrls": ["/subscribe"]
+        },
+        {
+          "id": "qa",
+          "status": "implemented",
+          "evidence": [
+            "npm test 98 pass including growth duplicate/AI gates and set7-weather-freshness",
+            "next build pending deploy record"
+          ]
+        }
+      ],
+      "protectedUrls": [
+        "/lakes/des-plaines-river",
+        "/chicago-playpen-guide",
+        "/yacht-rentals-chicago",
+        "/chicago-boating-faq",
+        "/forest-preserves",
+        "/events",
+        "/forest-preserves/whalon-lake-will",
+        "/chicago-transient-dockage",
+        "/lakes/chain-o-lakes",
+        "/forest-preserves/beck-lake-cook",
+        "/boat-launches/simmons-island-public-boat-launch"
+      ],
+      "ownerActionsRequired": [
+        "Confirm live buoy cards show unavailable (not Nov 10 ~54°F) after deploy",
+        "Do not mark measured without GSC/AdSense comparison windows"
+      ],
+      "results": "Implemented locally from baseline e72c2d1; awaiting production deploy SHA."
     }
   ]
 }

@@ -49,6 +49,8 @@ export interface Lake {
   lakeFacts?: LakeFact[];
   /** Optional FAQs answered only from cited official sources */
   faqs?: { question: string; answer: string }[];
+  /** Nearby / related published lake slugs for internal links */
+  relatedLakeSlugs?: string[];
   /** WGS84 when an official source publishes coordinates */
   coordinates?: { lat: number; lng: number };
   isPublished: boolean;
@@ -120,6 +122,19 @@ export interface BoatLaunch {
   /** Optional page-specific search title — do not invent access or fees. */
   seoTitle?: string;
   seoDescription?: string;
+  /**
+   * Facility street address only when an official agency page publishes it.
+   * Never invent addresses or reuse destination-center coordinates as the ramp.
+   */
+  streetAddress?: string;
+  addressLocality?: string;
+  addressRegion?: string;
+  postalCode?: string;
+  /**
+   * Exact facility coordinates only when an official source publishes them
+   * for this ramp — never destination-centroid guesses.
+   */
+  coordinates?: { lat: number; lng: number };
   source: SourceRef;
   isPublished: boolean;
 }

@@ -27,6 +27,7 @@ import { getWeatherForLocation } from "@/lib/weather";
 import { getUsgsReadings } from "@/lib/usgs";
 import { UsgsRiverPanel } from "@/components/geo/UsgsRiverPanel";
 import { BridgeLockNotices } from "@/components/weather/BridgeLockNotices";
+import { HarborSeasonNotice } from "@/components/geo/HarborSeasonNotice";
 
 export const revalidate = 900;
 
@@ -133,6 +134,10 @@ export default async function WeatherPage({ searchParams }: WeatherPageProps) {
       >
         <div className="space-y-16">
         <WeatherLocationSelector activeLocationId={weather.locationId} />
+
+        {weather.locationId === "chicago" ? (
+          <HarborSeasonNotice />
+        ) : null}
 
         <BoatingConditionRatingCard rating={weather.rating} />
 

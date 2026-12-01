@@ -333,6 +333,12 @@ export function buildLaunchPlaceSchema({
   bodyOfWater,
   containedInName,
   officialSourceUrl,
+  streetAddress,
+  addressLocality,
+  addressRegion,
+  postalCode,
+  lat,
+  lng,
 }: {
   name: string;
   description: string;
@@ -340,8 +346,22 @@ export function buildLaunchPlaceSchema({
   bodyOfWater?: string;
   containedInName?: string;
   officialSourceUrl?: string;
+  streetAddress?: string;
+  addressLocality?: string;
+  addressRegion?: string;
+  postalCode?: string;
+  /** Only when the official source publishes exact facility coordinates */
+  lat?: number;
+  lng?: number;
 }) {
   const url = `${siteConfig.url}${path}`;
+  const hasAddress = Boolean(streetAddress && addressLocality && addressRegion);
+  const hasGeo =
+    typeof lat === "number" &&
+    typeof lng === "number" &&
+    Number.isFinite(lat) &&
+    Number.isFinite(lng);
+
   return {
     "@context": "https://schema.org",
     "@type": "Place",
@@ -350,6 +370,27 @@ export function buildLaunchPlaceSchema({
     description,
     url,
     ...(officialSourceUrl ? { sameAs: officialSourceUrl } : {}),
+    ...(hasAddress
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress,
+            addressLocality,
+            addressRegion,
+            ...(postalCode ? { postalCode } : {}),
+            addressCountry: "US",
+          },
+        }
+      : {}),
+    ...(hasGeo
+      ? {
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: lat,
+            longitude: lng,
+          },
+        }
+      : {}),
     ...(bodyOfWater
       ? {
           additionalProperty: {

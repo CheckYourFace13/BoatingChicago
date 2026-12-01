@@ -69,7 +69,9 @@ export const categories: CategoryPage[] = [
     relatedSlugs: [
       "luxury-yacht-charters-chicago",
       "corporate-yacht-charters-chicago",
-      "birthday-boat-rentals-chicago",
+      "party-boat-rentals-chicago",
+      "chicago-architecture-cruises",
+      "fishing-charters-chicago",
       "boat-rentals-chicago",
     ],
     faqs: [
@@ -110,7 +112,12 @@ export const categories: CategoryPage[] = [
       { title: "Skyline party cruises", description: "Cruise past Navy Pier and the Loop with your crew", icon: "🌃" },
     ],
     affiliates: ["getyourguide"],
-    relatedSlugs: ["bachelorette-boat-rentals-chicago", "birthday-boat-rentals-chicago", "chicago-playpen-boat-rentals"],
+    relatedSlugs: [
+      "bachelorette-boat-rentals-chicago",
+      "birthday-boat-rentals-chicago",
+      "yacht-rentals-chicago",
+      "chicago-playpen-boat-rentals",
+    ],
     faqs: [
       sharedFaqs.booking,
       { question: "Can I bring my own alcohol on a Chicago party boat?", answer: "Most party boat operators allow BYOB. Some offer bar packages instead. Glass bottles are often prohibited — check with your operator and bring cans or plastic." },

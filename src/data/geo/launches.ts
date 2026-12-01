@@ -1,12 +1,13 @@
 import type { BoatLaunch } from "@/types/geo";
 
 const VERIFIED = "2026-10-07";
-const CPD_VERIFIED = "2026-11-14";
+const CPD_VERIFIED = "2026-12-01";
 
+/** 2026 CPD / Chicago Harbors launch-ramp rates — not mooring, parking, or 2027 rates. */
 const CPD_FEES =
-  "Launch fees, permits, and any residency distinctions are published by the Chicago Park District. Use the official facility page for current amounts — we do not reprint dollar figures that go stale.";
+  "Chicago Park District 2026 harbor fee schedule (Chicago Harbors rate sheet, verified 2026-12-01): launch ramps $31 daily or $325 season. That is the launch-ramp category only — not trailer parking, seasonal slips, transient dockage, or PWC rules. Jet skis / wave runners are listed as launchable at Calumet and Diversey only on that sheet. Confirm live amounts on chicagoharbors.info/rates and the CPD facility page before you tow; do not reuse 2026 figures for a later season.";
 const CPD_SEASONAL =
-  "Chicago Park District launch access follows seasonal facility schedules. Confirm current open status on the cited Park District facility page before you hitch up.";
+  "Chicago Park District / Chicago Harbors publish a harbor season of May 1–October 31 for seasonal moorings. Launch open status is separate — confirm the cited Park District facility page and Chicago Harbors notices before you hitch up. Off-season harbor operations are not a lake-wide ban on recreational boating.";
 
 /**
  * Verified public launches only. Fees and detailed amenity lists belong on the cited official page.
@@ -25,16 +26,20 @@ export const launches: BoatLaunch[] = [
       "Treat the Chicago Park District facility page as the source of truth for access rules, contact numbers, and any seasonal notices. Pair that with Chicago Harbors information for the surrounding basin and National Weather Service marine products before you hitch up.",
       "Nearby planning pages on BoatingChicago: the Chicago destination overview, Montrose Harbor marina listing, and live weather for the Chicago lakefront.",
     ],
+    streetAddress: "601 W. Montrose Drive",
+    addressLocality: "Chicago",
+    addressRegion: "IL",
+    postalCode: "60614",
     amenityNotes:
       "Listed on the Chicago Park District boat launches directory; contact phone published on the facility page.",
-    seasonalAccessNote:
-      "Chicago Park District launch access follows seasonal facility schedules. Confirm current open status on the cited Park District facility page before you hitch up.",
-    feesNote:
-      "Launch fees, permits, and any residency distinctions are published by the operating agency. Use the official facility page for current amounts — we do not reprint dollar figures that go stale.",
+    seasonalAccessNote: CPD_SEASONAL,
+    hoursNote:
+      "Chicago Park District parking boat-launch page lists Montrose Harbor launch lot hours 5:00 a.m.–8:00 p.m. Confirm on the live CPD/parking pages before you tow.",
+    feesNote: CPD_FEES,
     source: {
       name: "Chicago Park District — Lincoln Boat Launch Montrose Harbor",
       url: "https://www.chicagoparkdistrict.com/parks-facilities/lincoln-boat-launch-montrose-harbor",
-      lastVerified: VERIFIED,
+      lastVerified: CPD_VERIFIED,
     },
     isPublished: true,
   },
@@ -51,16 +56,20 @@ export const launches: BoatLaunch[] = [
       "Because Burnham sits next to heavy park and event traffic, build extra time for weekends, fireworks nights, and special events. Always verify current marine conditions; this launch puts you onto open nearshore water quickly.",
       "Useful next reads: Burnham Harbor marina page, Chicago destination guide, and Chicago boating weather.",
     ],
+    streetAddress: "586 East Waldron Drive",
+    addressLocality: "Chicago",
+    addressRegion: "IL",
+    postalCode: "60605",
     amenityNotes:
       "Chicago Harbors’ Burnham page also notes a 3-lane launch ramp with trailer parking at this harbor — confirm current access on CPD/Chicago Harbors pages.",
-    seasonalAccessNote:
-      "Chicago Park District launch access follows seasonal facility schedules. Confirm current open status on the cited Park District facility page before you hitch up.",
-    feesNote:
-      "Launch fees, permits, and any residency distinctions are published by the operating agency. Use the official facility page for current amounts — we do not reprint dollar figures that go stale.",
+    seasonalAccessNote: CPD_SEASONAL,
+    hoursNote:
+      "Chicago Park District parking boat-launch page lists Burnham Harbor launch lot hours 5:00 a.m.–8:00 p.m. Confirm on the live CPD/parking pages before you tow.",
+    feesNote: CPD_FEES,
     source: {
       name: "Chicago Park District — Burnham Boat Launch Burnham Harbor",
       url: "https://www.chicagoparkdistrict.com/parks-facilities/burnham-boat-launch-burnham-harbor",
-      lastVerified: VERIFIED,
+      lastVerified: CPD_VERIFIED,
     },
     isPublished: true,
   },
@@ -184,6 +193,10 @@ export const launches: BoatLaunch[] = [
       "31st Street Harbor is part of the Chicago Harbors south-lakefront system — confirm basin rules and any seasonal notices on Chicago Harbors as well as the CPD facility page before you hitch up.",
       "Pair with the Chicago destination overview, Burnham Harbor marina listing when relevant, and Chicago lakefront weather.",
     ],
+    streetAddress: "3155 S. Jean-Baptiste Pointe DuSable Lake Shore Drive",
+    addressLocality: "Chicago",
+    addressRegion: "IL",
+    postalCode: "60615",
     amenityNotes:
       "Listed on the Chicago Park District boat launches directory; address and phone published on the facility page.",
     seasonalAccessNote: CPD_SEASONAL,
@@ -208,9 +221,15 @@ export const launches: BoatLaunch[] = [
       "Diversey Harbor sits in a busy Lincoln Park corridor; build extra time for weekend beach and path traffic, and verify marine conditions before running onto Lake Michigan.",
       "Continue with the Chicago destination page, nearby north-harbor marina listings, and Chicago boating weather.",
     ],
+    streetAddress: "2601 N. Cannon Drive",
+    addressLocality: "Chicago",
+    addressRegion: "IL",
+    postalCode: "60614",
     amenityNotes:
       "Listed on the Chicago Park District boat launches directory; address and phone published on the facility page.",
     seasonalAccessNote: CPD_SEASONAL,
+    hoursNote:
+      "Chicago Park District parking boat-launch page lists Diversey Harbor launch lot hours 5:00 a.m.–8:00 p.m. Confirm on the live CPD/parking pages before you tow.",
     feesNote: CPD_FEES,
     source: {
       name: "Chicago Park District — Lincoln Boat Launch Diversey Harbor",
@@ -232,6 +251,9 @@ export const launches: BoatLaunch[] = [
       "Far-south lakefront access puts you onto Lake Michigan near the Calumet industrial waterfront. Verify NWS marine products and any harbor or channel notices before you go.",
       "See also: Chicago destination guide and Chicago lakefront weather.",
     ],
+    streetAddress: "9801 S. Avenue G",
+    addressLocality: "Chicago",
+    addressRegion: "IL",
     amenityNotes:
       "Listed on the Chicago Park District boat launches directory; address and phone published on the facility page.",
     seasonalAccessNote: CPD_SEASONAL,

@@ -4,7 +4,7 @@ import { buildManagedMetadata } from "@/lib/gravyblock-managed";
 
 export async function generateMetadata() {
   return buildManagedMetadata({
-    title: "Boat Ownership Cost Calculator | BoatingChicago",
+    title: "Boat Ownership Cost Calculator",
     description:
       "Combine a standard amortizing loan payment with marina, winter storage, insurance, maintenance, and fuel costs you enter. No invented Chicago market prices.",
     path: "/tools/ownership-cost",

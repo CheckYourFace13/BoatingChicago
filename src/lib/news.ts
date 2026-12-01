@@ -597,6 +597,8 @@ export function buildOfficialOnWaterUpdates(
     });
   }
 
+  // Only publish buoy-based news when fresh measurements are present.
+  // Stale winter-offline rows are nulled in getWeatherForLocation.
   if (weather.lake.waveHeightFt != null || weather.lake.waterTempF != null) {
     const parts: string[] = [];
     if (weather.lake.waterTempF != null) {
@@ -618,7 +620,7 @@ export function buildOfficialOnWaterUpdates(
       firstSeenAt,
       category: "Lake Michigan",
       originalSummary:
-        "Observed lake conditions summarized for Chicago-area boaters. Values can change quickly — confirm on the weather page and official buoy products.",
+        "Fresh observed lake conditions from the active NOAA buoy feed. Values can change quickly — confirm on the weather page and official buoy products.",
       whyItMatters:
         "Water temperature and wave height are core inputs for trip planning and cold-water safety.",
       relatedBoatingChicagoPages: relatedPages("Lake Michigan", headline),

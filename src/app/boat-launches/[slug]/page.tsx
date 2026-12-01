@@ -90,6 +90,12 @@ export default async function BoatLaunchPage({ params }: PageProps) {
                 ? `${publishedDestination.name}, ${publishedDestination.state}`
                 : undefined,
               officialSourceUrl: launch.source.url,
+              streetAddress: launch.streetAddress,
+              addressLocality: launch.addressLocality,
+              addressRegion: launch.addressRegion,
+              postalCode: launch.postalCode,
+              lat: launch.coordinates?.lat,
+              lng: launch.coordinates?.lng,
             })
           ),
         }}
@@ -134,6 +140,42 @@ export default async function BoatLaunchPage({ params }: PageProps) {
             Saved only in this browser — no account required.
           </p>
         </div>
+
+        {launch.streetAddress && launch.addressLocality && launch.addressRegion ? (
+          <section className="max-w-3xl rounded-2xl border border-sky-blue/20 bg-white p-5">
+            <h2 className="text-xl font-extrabold text-lake-blue mb-2">
+              Address &amp; directions
+            </h2>
+            <p className="text-gray-800 font-semibold">
+              {launch.streetAddress}
+              <br />
+              {launch.addressLocality}, {launch.addressRegion}
+              {launch.postalCode ? ` ${launch.postalCode}` : ""}
+            </p>
+            <p className="text-sm text-gray-600 mt-2 mb-3">
+              Address from the cited official facility listing. We do not invent
+              ramp coordinates — use the directions link for turn-by-turn routing
+              to this street address.
+            </p>
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+                [
+                  launch.streetAddress,
+                  launch.addressLocality,
+                  launch.addressRegion,
+                  launch.postalCode,
+                ]
+                  .filter(Boolean)
+                  .join(", ")
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-bold text-coral hover:underline"
+            >
+              Directions to this address →
+            </a>
+          </section>
+        ) : null}
 
         {launch.overview && launch.overview.length > 0 ? (
           <section className="max-w-3xl space-y-4">

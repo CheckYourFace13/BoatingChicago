@@ -22,6 +22,7 @@ import { getLakesForDestination, regionLabel } from "@/lib/geo-display";
 import { getHubsForDestination } from "@/lib/geo-registry";
 import { PopularOnTheWater } from "@/components/PopularOnTheWater";
 import { PlanYourDay } from "@/components/geo/PlanYourDay";
+import { HarborSeasonNotice } from "@/components/geo/HarborSeasonNotice";
 import { FavoriteButton } from "@/components/geo/FavoriteButton";
 import { buildDestinationPlaceSchema } from "@/lib/schema";
 import { buildManagedMetadata } from "@/lib/gravyblock-managed";
@@ -145,6 +146,8 @@ export default async function DestinationPage({ params }: PageProps) {
           categories={relatedCategories}
           showExperiences={destination.slug === "chicago"}
         />
+
+        {destination.slug === "chicago" ? <HarborSeasonNotice /> : null}
 
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
           <div className="rounded-xl bg-white border border-sky-blue/20 p-4">

@@ -4,7 +4,7 @@ import { buildManagedMetadata } from "@/lib/gravyblock-managed";
 
 export async function generateMetadata() {
   return buildManagedMetadata({
-    title: "Boat Battery Runtime Estimator | BoatingChicago",
+    title: "Boat Battery Runtime Estimator",
     description:
       "Estimate runtime from amp-hours, voltage, load watts, and usable capacity. Peukert effect, temperature, and inverter losses are not modeled.",
     path: "/tools/battery",

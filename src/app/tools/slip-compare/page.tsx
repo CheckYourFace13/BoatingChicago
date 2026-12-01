@@ -4,7 +4,7 @@ import { buildManagedMetadata } from "@/lib/gravyblock-managed";
 
 export async function generateMetadata() {
   return buildManagedMetadata({
-    title: "Compare Marina Slip & Storage Quotes | BoatingChicago",
+    title: "Compare Marina Slip & Storage Quotes",
     description:
       "Line up seasonal marina, slip, and storage quotes you collected, including per-foot rates, season length, and add-on charges.",
     path: "/tools/slip-compare",

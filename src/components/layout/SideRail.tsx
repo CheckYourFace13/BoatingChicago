@@ -199,13 +199,14 @@ function NewsletterModule() {
   return (
     <RailCard title="Boating Brief">
       <p className="text-sm text-gray-600 mb-3 leading-relaxed">
-        Get conditions and Chicago boating updates in your inbox.
+        Free weekly Chicago Boating Brief — conditions context, alerts when
+        present, and local planning links.
       </p>
       <Link
-        href="/#chicago-boating-brief"
+        href="/subscribe"
         className="text-sm font-bold text-coral hover:underline"
       >
-        Join the Brief waitlist on the homepage →
+        Subscribe to the Brief →
       </Link>
     </RailCard>
   );

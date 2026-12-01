@@ -4,7 +4,7 @@ import { buildManagedMetadata } from "@/lib/gravyblock-managed";
 
 export async function generateMetadata() {
   return buildManagedMetadata({
-    title: "Knots, MPH & Nautical Mile Converter | BoatingChicago",
+    title: "Knots, MPH & Nautical Mile Converter",
     description:
       "Convert knots, miles per hour, nautical miles, and statute miles using NOAA’s published factors.",
     path: "/tools/conversions",

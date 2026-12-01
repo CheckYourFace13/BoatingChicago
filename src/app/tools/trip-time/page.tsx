@@ -4,7 +4,7 @@ import { buildManagedMetadata } from "@/lib/gravyblock-managed";
 
 export async function generateMetadata() {
   return buildManagedMetadata({
-    title: "Boat Trip Time Calculator | BoatingChicago",
+    title: "Boat Trip Time Calculator",
     description:
       "Turn a chart-derived nautical-mile route and cruising speed into underway time. Straight-line distance is not treated as a safe navigable route.",
     path: "/tools/trip-time",

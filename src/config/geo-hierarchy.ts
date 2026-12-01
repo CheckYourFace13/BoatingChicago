@@ -57,7 +57,7 @@ export const GEO_HUBS: GeoHub[] = [
     summary:
       "Rivers and reservoirs beyond the lakefront — Fox, Des Plaines, DuPage, Illinois River access, and major inland lakes within about 400 driving miles.",
     intro:
-      "Illinois inland coverage focuses on verified river corridors and reservoirs used for trailering, paddling, and fishing trips from the Chicago area. Distances shown on destination and lake pages are driving miles unless a NOAA water-route figure is cited.",
+      "Illinois inland coverage focuses on verified river corridors and reservoirs used for trailering, paddling, and fishing trips from the Chicago area. Distances shown on destination and lake pages are driving miles unless a NOAA water-route figure is cited. Additional rivers inside the 400-mile scope (including Kankakee and Rock River reaches) remain in the research queue until public access sites, rules, and unique local detail are verified — no thin stubs.",
     order: 2,
   },
   {
@@ -83,7 +83,7 @@ export const GEO_HUBS: GeoHub[] = [
     summary:
       "Geneva Lake, Madison-area lakes, Winnebago, Green Lake, Delavan, Koshkonong, and other inland waters within trailer range of Chicago.",
     intro:
-      "Southern and central Wisconsin inland lakes that Chicago-area boaters trailer to for weekends. Each lake page cites Wisconsin DNR or municipal launch rules; do not treat inland lake forecasts as Lake Michigan marine products.",
+      "Southern and central Wisconsin inland lakes that Chicago-area boaters trailer to for weekends. Each lake page cites Wisconsin DNR or municipal launch rules; do not treat inland lake forecasts as Lake Michigan marine products. Madison-chain names often searched from Chicago (Kegonsa, Waubesa, Okauchee, Big Cedar, and similar) stay queued until DNR access, local ordinances, and original useful content are ready — enrich existing hubs first rather than bulk-generating pages.",
     order: 4,
   },
   {
@@ -107,9 +107,9 @@ export const GEO_HUBS: GeoHub[] = [
     region: "indiana",
     shore: "inland",
     summary:
-      "Northern Indiana lake districts — Wawasee, Maxinkuckee, and other recreational waters within about 400 driving miles.",
+      "Northern Indiana lake districts — Wawasee, Maxinkuckee, Tippecanoe, and other recreational waters within about 400 driving miles.",
     intro:
-      "Northern Indiana’s glacial lakes support powerboating, fishing, and paddling within a few hours’ drive of Chicago. Public-access details come from Indiana DNR and local municipalities — we only publish what those sources confirm.",
+      "Northern Indiana’s glacial lakes support powerboating, fishing, and paddling within a few hours’ drive of Chicago. Published lake guides cover Lake Wawasee, Lake Maxinkuckee, and Tippecanoe Lake with Indiana DNR and Lilly Center sourcing. Other high-interest waters inside the 400-mile scope (for example Shafer, Freeman, Bass Lake, and Cedar Lake) stay in the research queue until public access, rules, and unique local detail are verified — we do not bulk-publish thin stubs.",
     order: 6,
   },
   {

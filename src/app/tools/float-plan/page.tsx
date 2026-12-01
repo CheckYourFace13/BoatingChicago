@@ -8,7 +8,7 @@ import { buildManagedMetadata } from "@/lib/gravyblock-managed";
 
 export async function generateMetadata() {
   return buildManagedMetadata({
-    title: "Printable Float Plan Worksheet | BoatingChicago",
+    title: "Printable Float Plan Worksheet",
     description:
       "Printable float-plan worksheet for recreational boaters. Fill it out, leave a copy with a trusted contact, and check in when you return. Nothing on this page is submitted to authorities.",
     path: "/tools/float-plan",

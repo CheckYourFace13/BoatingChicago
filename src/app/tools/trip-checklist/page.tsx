@@ -8,7 +8,7 @@ import { buildManagedMetadata } from "@/lib/gravyblock-managed";
 
 export async function generateMetadata() {
   return buildManagedMetadata({
-    title: "Pre-Departure Trip Checklist | BoatingChicago",
+    title: "Pre-Departure Trip Checklist",
     description:
       "Printable pre-departure checklist for recreational trips near Chicago — safety gear, paperwork, and conditions. Not submitted to authorities.",
     path: "/tools/trip-checklist",

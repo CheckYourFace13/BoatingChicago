@@ -541,10 +541,36 @@ async function fetchLakeConditions(
         ? `${yy}-${mm.padStart(2, "0")}-${dd.padStart(2, "0")}T${hh.padStart(2, "0")}:${mi.padStart(2, "0")}:00Z`
         : null;
 
+    const waterTempF = cToF(wtmpC);
+    const waveHeightFt =
+      wvhtM == null ? null : Math.round(wvhtM * 3.28084 * 10) / 10;
+
+    // Winter offline / lagged buoys often keep a weeks-old last row. Never
+    // surface those measurements as current — keep observedAt for “last report”.
+    if (observedAt && isObservationStale(null, observedAt)) {
+      const when = new Date(observedAt).toLocaleString("en-US", {
+        timeZone: "America/Chicago",
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      });
+      errors.push(
+        `NDBC buoy ${buoyId} last report ${when} is older than 3 hours — water temp and waves withheld`
+      );
+      return {
+        waterTempF: null,
+        waveHeightFt: null,
+        buoyId,
+        observedAt,
+        notes: `Buoy ${buoyId} is offline or not updating. Last report ${when} America/Chicago — not shown as current conditions.`,
+      };
+    }
+
     return {
-      waterTempF: cToF(wtmpC),
-      waveHeightFt:
-        wvhtM == null ? null : Math.round(wvhtM * 3.28084 * 10) / 10,
+      waterTempF,
+      waveHeightFt,
       buoyId,
       observedAt,
       notes:
@@ -862,7 +888,15 @@ export async function getWeatherForLocation(
       : null;
 
   const nearTerm = hourly[0] || null;
-  const observationStale = isObservationStale(current?.observedAt, lake.observedAt);
+  // Judge only stations still contributing values. A winter-offline buoy keeps
+  // observedAt for “last report” UI after water/waves are nulled — that must
+  // not force the whole payload (and rating) into a stale state.
+  const lakeStillPublishing =
+    lake.waterTempF != null || lake.waveHeightFt != null;
+  const observationStale = isObservationStale(
+    current?.observedAt,
+    lakeStillPublishing ? lake.observedAt : null,
+  );
   if (observationStale) {
     errors.push(
       "Latest observation timestamp is older than 3 hours — treat conditions as potentially stale",
@@ -902,7 +936,12 @@ export async function getWeatherForLocation(
   };
 }
 
-/** True when the newest observation timestamp is missing age checks or older than the stale ceiling. */
+/**
+ * Station-specific freshness: each timestamp is judged on its own age.
+ * Passing both airport and buoy times returns true if *any* provided
+ * timestamp is older than the stale ceiling (or if none parse).
+ * Callers that only care about one station should pass the other as null.
+ */
 export function isObservationStale(
   currentObservedAt: string | null | undefined,
   lakeObservedAt: string | null | undefined,
@@ -913,8 +952,15 @@ export function isObservationStale(
     .map((v) => Date.parse(v))
     .filter((n) => !Number.isNaN(n));
   if (times.length === 0) return false;
-  const newest = Math.max(...times);
-  return nowMs - newest > WEATHER_OBSERVATION_STALE_MS;
+  return times.some((t) => nowMs - t > WEATHER_OBSERVATION_STALE_MS);
+}
+
+/** True when a single observation timestamp is older than the stale ceiling. */
+export function isTimestampStale(
+  observedAt: string | null | undefined,
+  nowMs = Date.now(),
+): boolean {
+  return isObservationStale(observedAt, null, nowMs);
 }
 
 export async function getChicagoWeather(): Promise<ChicagoWeatherPayload> {

@@ -3,9 +3,14 @@ import { siteConfig } from "@/config/site";
 import { getCategoryBySlug } from "@/data/categories";
 import { getGuideBySlug } from "@/data/guides";
 
-/** Avoid `About Boating Chicago | Boating Chicago` when the child title already names the brand. */
+/**
+ * Avoid doubled branding when the child title already names the brand
+ * (`Boating Chicago` or compact `BoatingChicago`).
+ */
 export function resolveMetadataTitle(title: string): Metadata["title"] {
-  return title.includes(siteConfig.name) ? { absolute: title } : title;
+  const compactTitle = title.replace(/\s+/g, "").toLowerCase();
+  const compactBrand = siteConfig.name.replace(/\s+/g, "").toLowerCase();
+  return compactTitle.includes(compactBrand) ? { absolute: title } : title;
 }
 
 /**

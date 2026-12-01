@@ -4,7 +4,7 @@ import { buildManagedMetadata } from "@/lib/gravyblock-managed";
 
 export async function generateMetadata() {
   return buildManagedMetadata({
-    title: "Boat Trip Fuel & Cost Calculator | BoatingChicago",
+    title: "Boat Trip Fuel & Cost Calculator",
     description:
       "Estimate underway time, gallons burned, reserve to keep aboard, and fuel cost from a charted nautical-mile distance, knots, and your measured gallons per hour.",
     path: "/tools/fuel",

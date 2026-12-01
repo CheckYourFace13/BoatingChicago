@@ -14,6 +14,7 @@ import {
   getLakeBySlug,
   getPreserveAccessBySlug,
 } from "@/data/geo";
+import type { Lake } from "@/types/geo";
 import { getLaunchesByLake, regionLabel } from "@/lib/geo-display";
 import { buildManagedMetadata } from "@/lib/gravyblock-managed";
 import { truncateMetaDescription } from "@/lib/seo";
@@ -84,6 +85,12 @@ export default async function LakePage({ params }: PageProps) {
     .filter(
       (p): p is PreserveWaterAccess =>
         p !== undefined && p.isPublished,
+    );
+  const relatedLakes = (lake.relatedLakeSlugs ?? [])
+    .map((s) => getLakeBySlug(s))
+    .filter(
+      (l): l is Lake =>
+        l !== undefined && l.isPublished && l.slug !== lake.slug,
     );
 
   const aboutParagraphs =
@@ -329,6 +336,50 @@ export default async function LakePage({ params }: PageProps) {
             readings={riverReadings}
             title={`USGS observations · ${lake.name}`}
           />
+        ) : null}
+
+        {relatedLakes.length > 0 ? (
+          <section>
+            <h2 className="text-2xl font-extrabold text-lake-blue mb-4">
+              Nearby lakes &amp; related pages
+            </h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {relatedLakes.map((related) => (
+                <li key={related.slug}>
+                  <Link
+                    href={`/lakes/${related.slug}`}
+                    className="block rounded-2xl border border-sky-blue/20 bg-white p-4 font-bold text-lake-blue hover:underline"
+                  >
+                    {related.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href={
+                    lake.region === "indiana"
+                      ? "/regions/indiana-inland"
+                      : lake.region === "wisconsin"
+                        ? "/regions/wisconsin-inland"
+                        : lake.region === "michigan"
+                          ? "/regions/michigan-inland"
+                          : "/regions/illinois-inland"
+                  }
+                  className="block rounded-2xl border border-sky-blue/20 bg-white p-4 font-bold text-lake-blue hover:underline"
+                >
+                  {regionLabel(lake.region)} inland waters →
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/lakes"
+                  className="block rounded-2xl border border-sky-blue/20 bg-white p-4 font-bold text-lake-blue hover:underline"
+                >
+                  All lakes &amp; waterways →
+                </Link>
+              </li>
+            </ul>
+          </section>
         ) : null}
 
         <SourceLinkList

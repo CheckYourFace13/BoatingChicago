@@ -6,7 +6,7 @@ import { DEFAULT_WEATHER_LOCATION_ID } from "@/config/weather-locations";
 
 export async function generateMetadata() {
   return buildManagedMetadata({
-    title: "Embed BoatingChicago Marine Conditions Card",
+    title: "Embed Marine Conditions Card",
     description:
       "Copy a free, no-tracking iframe snippet for location-specific NWS/NOAA observations with timestamps and a no-safety-clearance disclaimer.",
     path: "/weather/embed",

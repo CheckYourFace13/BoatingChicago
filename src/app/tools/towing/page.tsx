@@ -4,7 +4,7 @@ import { buildManagedMetadata } from "@/lib/gravyblock-managed";
 
 export async function generateMetadata() {
   return buildManagedMetadata({
-    title: "Trailer Tongue Weight Planner | BoatingChicago",
+    title: "Trailer Tongue Weight Planner",
     description:
       "A 10–15% planning band of gross trailer weight. Not a hitch class, axle rating, or substitute for the trailer’s certification label.",
     path: "/tools/towing",

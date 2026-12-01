@@ -67,11 +67,8 @@ export default function SubscribePage() {
             </li>
           </ul>
           <p className="text-sm text-gray-700">
-            Signup uses the official SendFable form for the Chicago Boating
-            Brief audience. If that form cannot load, a backup signup still
-            stores your address in our durable subscriber list and syncs it to
-            the same Brief audience. We do not sell your email. Unsubscribe
-            anytime from any Brief. See our{" "}
+            Sign up below for the Chicago Boating Brief. We do not sell your
+            email. You can unsubscribe from any Brief. See our{" "}
             <Link
               href="/privacy"
               className="font-semibold text-sky-blue hover:underline"
@@ -98,9 +95,7 @@ export default function SubscribePage() {
             Already subscribed?
           </h2>
           <p>
-            Use the unsubscribe link in any Brief to leave the list. If you
-            resubscribe later, local status updates — SendFable suppression rules
-            still apply where required. Questions?{" "}
+            Use the unsubscribe link in any Brief to leave the list. Questions?{" "}
             <Link
               href="/contact"
               className="font-semibold text-sky-blue hover:underline"

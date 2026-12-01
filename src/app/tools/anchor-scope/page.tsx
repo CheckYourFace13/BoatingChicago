@@ -4,7 +4,7 @@ import { buildManagedMetadata } from "@/lib/gravyblock-managed";
 
 export async function generateMetadata() {
   return buildManagedMetadata({
-    title: "Anchor Scope Planner | BoatingChicago",
+    title: "Anchor Scope Planner",
     description:
       "Apply a published scope ratio to water depth plus bow height. Conditions, bottom type, and your ground tackle still decide what is adequate.",
     path: "/tools/anchor-scope",

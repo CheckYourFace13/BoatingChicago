@@ -937,25 +937,98 @@ export const lakes: Lake[] = [
   },
   {
     slug: "tippecanoe-lake-indiana",
-    name: "Tippecanoe Lake (Indiana)",
+    name: "Tippecanoe Lake",
     region: "indiana",
     state: "IN",
-    overview: [
-      "Tippecanoe Lake in Kosciusko County, northern Indiana, is roughly 140–160 driving miles from downtown Chicago. Indiana DNR lake materials describe a deep inland lake with public access directed through connected water rather than a dedicated Tippecanoe shoreline state ramp.",
-      "Indiana DNR access guidance for Tippecanoe points boaters to the Grassy Creek public access (near North Webster / Armstrong Road area) on connected water. Larger craft may be limited by bridges or channel clearance — verify on site and with current DNR fishing-access materials before assuming every trailered boat can reach the main lake basin.",
-      "Because primary public access is indirect, BoatingChicago keeps Tippecanoe as a lake guide with official context rather than inventing a shoreline municipal marina network. Private resort ramps are not listed here without stable operator pages.",
-      "Indiana registration and invasive-species rules apply. Confirm access status through Indiana DNR fishing access / lake pages before you tow.",
+    seoTitle: "Tippecanoe Lake Indiana — Access, Depth & Grassy Creek Launch",
+    seoDescription:
+      "Tippecanoe Lake in Kosciusko County, Indiana: Lilly Center size and depth facts, Grassy Creek public access via connected water, and clearance limits for larger boats.",
+    // Approximate lake centroid from Indiana DNR Tippecanoe bathymetry survey products
+    coordinates: { lat: 41.32682, lng: -85.76569 },
+    lakeFacts: [
+      {
+        label: "Surface area",
+        value: "786 acres",
+        asOf: "Lilly Center for Lakes & Streams overview",
+      },
+      {
+        label: "Maximum depth",
+        value: "122 feet (Lilly Center); DNR 2018 map lists 123 feet",
+        asOf: "Lilly Center / Indiana DNR Tippecanoe bathymetry (Aug 2018)",
+      },
+      {
+        label: "Average depth",
+        value: "37 feet",
+        asOf: "Lilly Center for Lakes & Streams overview",
+      },
+      {
+        label: "Public access",
+        value:
+          "Grassy Creek ramp — 1 mi S of North Webster on SR 13, then 2 mi W on Armstrong",
+        asOf: "Lilly Center; Indiana DNR Tippecanoe access notes",
+      },
+      {
+        label: "Connected water",
+        value:
+          "Grassy Creek / Barbee chain inlet; outlet via Oswego Lake basin to Tippecanoe River",
+        asOf: "Lilly Center for Lakes & Streams overview",
+      },
+      {
+        label: "Larger-boat access",
+        value:
+          "Must pass under a culvert/viaduct on the Grassy Creek route — large ski/wake boats often cannot reach the main basin; DNR says use best judgement (no official clearance height published here)",
+        asOf: "Indiana DNR Barbee/Tippecanoe muskie materials",
+      },
     ],
+    overview: [
+      "Tippecanoe Lake in Kosciusko County, northern Indiana, is roughly 140–160 driving miles from downtown Chicago — among the deepest natural Indiana lakes and a common day-trip target alongside nearby Wawasee and Maxinkuckee.",
+      "The Lilly Center for Lakes & Streams lists 786 acres, a 122-foot maximum depth, and a 37-foot average depth, with public access directed through Grassy Creek rather than a Tippecanoe shoreline state ramp: one mile south of North Webster on SR 13, then two miles west on Armstrong. Inlets include the Tippecanoe River via James Lake and Grassy Creek via the Barbee chain; the outlet flows to the Oswego Lake basin and then the Tippecanoe River.",
+      "Indiana DNR access materials for Tippecanoe likewise point boaters to Grassy Creek and note that you have to boat under a culvert and use best judgement. We do not publish an invented clearance height. Plan on small fishing boats and personal watercraft for the creek route; larger ski or wake boats are often unable to reach the main Tippecanoe basin that way. Private resort ramps (when open) are separate from the public Grassy Creek route — confirm operator rules before assuming shoreline trailer access.",
+      "Indiana registration and aquatic invasive species rules apply. Cross-check current DNR fishing-access status, the Lilly Center lake page, and weather before you tow. Nearby Indiana planning pages: Lake Wawasee, Lake Maxinkuckee, the Indiana region hub, and the lakes directory.",
+    ],
+    faqs: [
+      {
+        question: "How big and deep is Tippecanoe Lake?",
+        answer:
+          "The Lilly Center for Lakes & Streams lists 786 acres, a 122-foot maximum depth, and a 37-foot average depth. Indiana DNR’s August 2018 Tippecanoe bathymetry map lists a 123-foot maximum. Treat those as survey/agency figures, not a live sounding.",
+      },
+      {
+        question: "Where is the public boat access?",
+        answer:
+          "Lilly Center and Indiana DNR materials direct public access through Grassy Creek: about one mile south of North Webster on SR 13, then two miles west on Armstrong Road. The ramp is on connected water, not a Tippecanoe shoreline state ramp.",
+      },
+      {
+        question: "Can large boats reach Tippecanoe via Grassy Creek?",
+        answer:
+          "Often no. DNR notes boaters must pass under a culvert and use best judgement. Clearance varies with water level; we do not invent a published clearance height. Small fishing boats and personal watercraft are the realistic public-route craft — verify on site before you tow a large ski or wake boat.",
+      },
+      {
+        question: "What waterways connect to Tippecanoe Lake?",
+        answer:
+          "Lilly Center lists inlets via the Tippecanoe River (James Lake) and Grassy Creek from the Barbee chain, with outflow through the Oswego Lake basin to the Tippecanoe River.",
+      },
+    ],
+    relatedLakeSlugs: ["lake-wawasee", "lake-maxinkuckee"],
     officialLinks: [
+      {
+        name: "Lilly Center for Lakes & Streams — Lake Tippecanoe",
+        url: "https://lakes.grace.edu/lake/lake-tippecanoe/",
+        lastVerified: "2026-12-01",
+      },
+      {
+        name: "Indiana DNR — Tippecanoe Lake bathymetry map archive",
+        url: "https://www.in.gov/dnr/fish-and-wildlife/fishing/lake-depth-maps/",
+        lastVerified: "2026-12-01",
+      },
+      {
+        name: "Indiana DNR — Barbee & Tippecanoe muskie lake notes (PDF)",
+        url: "https://www.in.gov/dnr/fish-and-wildlife/files/fw-MUE_Muskie_Barbee_Tippecanoe.pdf",
+        lastVerified: "2026-12-01",
+      },
       {
         name: "Indiana DNR — Fishing / lake resources",
         url: "https://www.in.gov/dnr/fish-and-wildlife/fishing/",
-        lastVerified: "2026-11-25",
-      },
-      {
-        name: "Lilly Center for Lakes & Streams — Lake Tippecanoe (access note)",
-        url: "https://lakes.grace.edu/lake/lake-tippecanoe/",
-        lastVerified: "2026-11-25",
+        lastVerified: "2026-12-01",
       },
     ],
     destinationSlugs: [],
